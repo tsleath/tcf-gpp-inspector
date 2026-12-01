@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "TCF & GPP Vendor Inspector",
+  "version": "1.0.0",
+  "description": "Lists every third-party domain a page calls and shows its IAB TCF v2.2 and GPP compliance status.",
+  "permissions": ["webRequest", "storage", "unlimitedStorage", "tabs", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TCF & GPP Inspector",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content-main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content-relay.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

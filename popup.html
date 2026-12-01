@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TCF &amp; GPP Inspector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <h1>TCF &amp; GPP Inspector</h1>
+      <div id="page" class="muted"></div>
+    </div>
+    <div class="actions">
+      <button id="refresh" title="Re-read CMP signals and page code">Refresh</button>
+      <button id="reset" title="Clear captured requests for this tab (reload the page afterwards)">Clear</button>
+      <button id="export">Export CSV</button>
+      <button id="expand" title="Open in a full tab">Open in tab</button>
+      <button id="options" title="Options">Options</button>
+    </div>
+  </header>
+
+  <section id="cards" class="cards"></section>
+
+  <section class="toolbar">
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="issues">Issues</button>
+      <button data-f="vendor">IAB vendors</button>
+      <button data-f="unmapped">Unmapped</button>
+    </div>
+    <input id="q" type="search" placeholder="Filter by domain or vendor">
+    <span id="counts" class="muted"></span>
+  </section>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Third-party domain</th><th>IAB vendor</th><th class="num">Req.</th><th>TCF</th><th>GPP</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <footer id="foot" class="muted"></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

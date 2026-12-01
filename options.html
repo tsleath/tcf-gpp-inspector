@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TCF &amp; GPP Inspector: Options</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { width: auto; max-height: none; padding: 16px 24px; max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 16px; } h2 { font-size: 13px; margin: 18px 0 6px; }
+    textarea { width: 100%; min-height: 140px; font: 12px ui-monospace, Consolas, monospace; padding: 8px;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+    .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+    #status { white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <h1>TCF &amp; GPP Inspector: Options</h1>
+
+  <h2>IAB reference data</h2>
+  <div id="status" class="muted">Loading…</div>
+  <div class="row"><button id="rebuild">Refresh vendor list &amp; rebuild domain index</button><span id="rebuildMsg" class="muted"></span></div>
+
+  <h2>Domain → vendor mappings</h2>
+  <p class="muted">JSON object of registrable domain → IAB GVL vendor ID. Overrides automatic matching,
+    e.g. <code>{"adsrvr.org": 21, "example-adtech.com": 1234}</code></p>
+  <textarea id="overrides" spellcheck="false"></textarea>
+
+  <h2>Exempt domains</h2>
+  <p class="muted">One registrable domain per line. These are shown but not assessed (e.g. your own CDN or sister sites).</p>
+  <textarea id="exempt" spellcheck="false"></textarea>
+
+  <div class="row"><button id="save">Save</button><span id="saveMsg" class="muted"></span></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

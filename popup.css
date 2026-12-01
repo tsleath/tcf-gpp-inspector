@@ -1,0 +1,58 @@
+:root {
+  --bg: #ffffff; --fg: #1d1f2b; --muted: #6b7080; --line: #e4e6ee; --soft: #f5f6fa;
+  --ok: #1a7f4b; --ok-bg: #e3f5ea; --warn: #8a5a00; --warn-bg: #fff2d6;
+  --bad: #b42318; --bad-bg: #fde4e1; --na: #555a6b; --na-bg: #eceef3; --accent: #3b3f5c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181f; --fg: #e8e9f0; --muted: #9a9fb2; --line: #2c2e3a; --soft: #1f212b;
+    --ok: #6fd69c; --ok-bg: #173326; --warn: #f3c46b; --warn-bg: #3a2e12;
+    --bad: #ff8a80; --bad-bg: #3d1a17; --na: #b5b9c8; --na-bg: #272935; --accent: #a9b0ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; width: 800px; max-height: 600px; background: var(--bg); color: var(--fg);
+  font: 12px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; }
+body.full { width: auto; max-height: none; min-height: 100vh; padding: 0 16px; }
+.muted { color: var(--muted); }
+button { font: inherit; border: 1px solid var(--line); background: var(--soft); color: var(--fg);
+  border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px 6px; }
+.top h1 { font-size: 14px; margin: 0; }
+#page { max-width: 330px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 8px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--soft); min-width: 0; }
+.card h2 { font-size: 12px; margin: 0 0 4px; display: flex; gap: 6px; align-items: center; }
+.kv { display: grid; grid-template-columns: 118px 1fr; gap: 1px 8px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
+.toolbar { display: flex; align-items: center; gap: 8px; padding: 4px 12px 6px; border-top: 1px solid var(--line); }
+.filters { display: flex; gap: 3px; }
+.filters button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+#q { flex: 1; min-width: 120px; font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.msg { margin: 0 12px 6px; padding: 6px 8px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); }
+.tablewrap { overflow: auto; flex: 1; min-height: 260px; border-top: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; }
+th { position: sticky; top: 0; background: var(--bg); text-align: left; font-weight: 600; color: var(--muted);
+  padding: 5px 8px; border-bottom: 1px solid var(--line); z-index: 1; }
+td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--soft); }
+.dom { font-weight: 600; overflow-wrap: anywhere; }
+.tag { display: inline-block; font-size: 10px; padding: 0 5px; border-radius: 4px; background: var(--na-bg); color: var(--na); margin-left: 4px; font-weight: 500; }
+.pill { display: inline-block; padding: 1px 7px; border-radius: 10px; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.na { background: var(--na-bg); color: var(--na); }
+tr.detail td { background: var(--soft); padding: 8px 12px 10px; }
+.detail h3 { font-size: 11px; margin: 6px 0 2px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.detail p { margin: 2px 0; }
+.detail ul { margin: 2px 0; padding-left: 16px; }
+.detail .url { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; overflow-wrap: anywhere; color: var(--muted); }
+footer { padding: 6px 12px 8px; border-top: 1px solid var(--line); font-size: 11px; }
+.empty { padding: 24px; text-align: center; color: var(--muted); }
